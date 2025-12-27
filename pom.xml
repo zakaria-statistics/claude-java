@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Parent POM: Spring Boot starter parent provides dependency management and plugin configurations -->
+    <!-- This eliminates the need to specify versions for common Spring dependencies -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.1</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Project coordinates: uniquely identify this project in Maven repositories -->
+    <groupId>com.devops</groupId>
+    <artifactId>devops-app</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>devops-app</name>
+    <description>DevOps learning project - Java/Spring Boot backend for practicing CI/CD, containerization, and observability</description>
+
+    <properties>
+        <!-- Java version: Using Java 17 LTS (Long Term Support) -->
+        <!-- Java 17 is the minimum required version for Spring Boot 3.x -->
+        <java.version>17</java.version>
+    </properties>
+
+    <dependencies>
+        <!-- Spring Boot Web: Provides embedded Tomcat server and REST API support -->
+        <!-- Includes: Spring MVC, Jackson JSON, embedded Tomcat on port 8080 by default -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Actuator: Production-ready features for monitoring and management -->
+        <!-- Provides: /actuator/health, /actuator/info, /actuator/metrics endpoints -->
+        <!-- Essential for Kubernetes liveness/readiness probes and observability -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Micrometer Prometheus Registry: Exposes metrics in Prometheus format -->
+        <!-- Enables /actuator/prometheus endpoint for Prometheus scraping -->
+        <!-- Metrics include: JVM stats, HTTP request metrics, custom application metrics -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Test: Testing support with JUnit 5, Mockito, and Spring Test -->
+        <!-- scope=test means this dependency is only available during test compilation and execution -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Spring Boot Maven Plugin: Creates executable JAR with embedded server -->
+            <!-- Commands: mvn spring-boot:run (dev), mvn package (build JAR) -->
+            <!-- The JAR includes all dependencies, making it self-contained for Docker -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,95 @@
+# =============================================================================
+# JAVA / MAVEN GITIGNORE
+# =============================================================================
+
+# Compiled class files
+*.class
+
+# Maven build output directory
+# DevOps Note: This contains compiled JARs, classes, and test reports
+# CI/CD pipelines rebuild from source, so this should never be committed
+target/
+
+# Maven wrapper (optional - some teams commit this for consistent Maven versions)
+# Uncomment if you want to commit maven wrapper
+# !.mvn/wrapper/maven-wrapper.jar
+
+# =============================================================================
+# IDE FILES
+# =============================================================================
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# VS Code
+.vscode/
+
+# NetBeans
+nbproject/
+nbbuild/
+dist/
+nbdist/
+
+# =============================================================================
+# OS FILES
+# =============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# =============================================================================
+# LOGS AND RUNTIME
+# =============================================================================
+
+# Log files
+*.log
+logs/
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# =============================================================================
+# ENVIRONMENT AND SECRETS
+# =============================================================================
+
+# Environment files (may contain secrets)
+# DevOps Note: NEVER commit secrets. Use environment variables or secret managers.
+.env
+.env.local
+.env.*.local
+*.env
+
+# Application secrets
+application-local.properties
+application-secrets.properties
+secrets/
+
+# =============================================================================
+# DOCKER
+# =============================================================================
+
+# Docker Compose override (local customizations)
+docker-compose.override.yml
